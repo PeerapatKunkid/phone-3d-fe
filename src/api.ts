@@ -30,7 +30,20 @@ export type Phone = {
 // หลังบ้านตอบกลับมาว่าคำขอใช้ไม่ได้ (4xx) โดย message คือข้อความที่หลังบ้านส่งมา
 export class RequestError extends Error {}
 
+// GitHub Pages รัน Go ไม่ได้ เว็บที่ deploy เลยอ่านไฟล์ JSON ที่คัดลอกมาจาก API แทน
+// เปิดใช้ด้วย VITE_STATIC_DATA=true (ตั้งไว้ใน .github/workflows/deploy.yml)
+const useStaticData = import.meta.env.VITE_STATIC_DATA === "true";
+
+async function getStaticPhone(type: PhoneType, signal?: AbortSignal): Promise<Phone> {
+  if (type === PhoneType.Samsung) throw new RequestError("ยังไม่มีข้อมูลของ SAMSUNG");
+  const response = await fetch(`${import.meta.env.BASE_URL}mock/iphone.json`, { signal });
+  if (!response.ok) throw new Error(`GET iphone.json failed: ${response.status}`);
+  return response.json();
+}
+
 export async function getPhone(type: PhoneType, signal?: AbortSignal): Promise<Phone> {
+  if (useStaticData) return getStaticPhone(type, signal);
+
   const response = await fetch(`/api/phone?type=${type}`, { signal });
   if (response.status >= 400 && response.status < 500) {
     const body: { error: string } = await response.json();

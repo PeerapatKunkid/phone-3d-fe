@@ -30,7 +30,7 @@ export function App() {
     return (
       <div className="notice" role="alert">
         <h1>{error.message}</h1>
-        <a className="retry" href="/">
+        <a className="retry" href={import.meta.env.BASE_URL}>
           กลับไปดู iPhone
         </a>
       </div>

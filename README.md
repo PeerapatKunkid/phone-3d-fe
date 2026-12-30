@@ -2,6 +2,8 @@
 
 A one-page iPhone 18 Pro showcase with a 3D phone that moves as you scroll, built with React and three.js. The interface is in Thai.
 
+**Live site: https://peerapatkunkid.github.io/phone-3d-fe/**
+
 The API lives in [phone-3d-be](https://github.com/PeerapatKunkid/phone-3d-be) (Go and PostgreSQL).
 
 > This is a personal learning project and is not affiliated with Apple. The 3D model, its internal parts and the color shades are approximations.
@@ -25,6 +27,7 @@ The API lives in [phone-3d-be](https://github.com/PeerapatKunkid/phone-3d-be) (G
 | 3D | three.js, React Three Fiber, drei |
 | Styling | Plain CSS |
 | Font | Anuphan (Fontsource) |
+| Hosting | GitHub Actions, GitHub Pages |
 
 ## Getting started
 
@@ -42,7 +45,17 @@ Open the URL shown in the terminal (usually `http://localhost:5173`).
 
 The page asks the API for `IPHONE` by default. Add `?type=SAMSUNG` to the URL to see the error page.
 
-In development, Vite proxies `/api` to the backend, so CORS is not an issue. A deployed version needs its own reverse proxy for this path.
+In development, Vite proxies `/api` to the backend, so CORS is not an issue.
+
+## Deployment
+
+Every push to `main` builds the site and publishes it to GitHub Pages ([deploy.yml](.github/workflows/deploy.yml)).
+
+GitHub Pages only hosts static files, so the live site does not call the API. It is built with `VITE_STATIC_DATA=true` and reads [iphone.json](public/mock/iphone.json), a saved copy of the API response. To update it, run the backend and save the response again:
+
+```bash
+curl "http://localhost:8081/api/phone?type=IPHONE" -o public/mock/iphone.json
+```
 
 ### Scripts
 

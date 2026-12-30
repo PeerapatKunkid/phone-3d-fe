@@ -1,0 +1,62 @@
+{
+  "name": "iPhone 18 Pro",
+  "tagline": "โปรทุกชั้น จนถึงข้างใน",
+  "chip": "A20 Pro",
+  "priceThb": 48900,
+  "colors": [
+    {
+      "id": 1,
+      "name": "เบอร์กันดี",
+      "hex": "#6b1f33"
+    },
+    {
+      "id": 2,
+      "name": "ธารน้ำแข็ง",
+      "hex": "#9dbdd0"
+    },
+    {
+      "id": 3,
+      "name": "เงิน",
+      "hex": "#d9dadb"
+    },
+    {
+      "id": 4,
+      "name": "ดำ",
+      "hex": "#2b2c2f"
+    }
+  ],
+  "features": [
+    {
+      "id": 1,
+      "scene": "display",
+      "title": "สว่างพอจะสู้แดดเที่ยง",
+      "description": "จอ Super Retina XDR ขนาด 6.3 นิ้ว ความละเอียด 2622 x 1206 พิกเซล ลื่นสูงสุด 120Hz",
+      "statValue": "3,000",
+      "statLabel": "นิต ความสว่างสูงสุดกลางแจ้ง"
+    },
+    {
+      "id": 2,
+      "scene": "camera",
+      "title": "รูรับแสงที่ขยับได้จริง",
+      "description": "กล้องหลักปรับรูรับแสงได้ 4 ระดับ ตั้งแต่ ƒ/1.48 ถึง ƒ/4.0 ทำงานคู่กับกล้องอัลตร้าไวด์และเทเลโฟโต้",
+      "statValue": "48MP",
+      "statLabel": "ครบทั้งสามกล้องหลัง"
+    },
+    {
+      "id": 3,
+      "scene": "chip",
+      "title": "แกะออกมาดูให้เห็นชั้นใน",
+      "description": "ชิป A20 Pro มาพร้อม CPU 6-core และ GPU 7-core ที่มี Neural Accelerator",
+      "statValue": "7-core",
+      "statLabel": "GPU พร้อม ray tracing ในตัวฮาร์ดแวร์"
+    },
+    {
+      "id": 4,
+      "scene": "battery",
+      "title": "ดูซีรีส์ข้ามวันข้ามคืน",
+      "description": "ทั้งหมดนี้อยู่ในตัวเครื่องอะลูมิเนียมชิ้นเดียว หนา 8.75 มม. หนัก 211 กรัม",
+      "statValue": "34 ชม.",
+      "statLabel": "เล่นวิดีโอต่อเนื่องได้สูงสุด"
+    }
+  ]
+}
