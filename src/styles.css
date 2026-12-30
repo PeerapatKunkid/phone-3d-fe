@@ -1,0 +1,261 @@
+:root {
+  --base: #0b0a0c;
+  --ink: #f4f1f2;
+  --gutter: clamp(20px, 5vw, 80px);
+  color-scheme: dark;
+  background: var(--base);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font-family: "Anuphan Variable", sans-serif;
+  color: var(--ink);
+  line-height: 1.6;
+  touch-action: pan-y; /* vertical swipe scrolls, horizontal swipe turns the phone */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Layers: backdrop < hero name < canvas < text ---------- */
+
+/* Registering the variable lets the browser animate it when the color changes */
+@property --finish {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #888888;
+}
+
+.page {
+  transition: --finish 0.9s ease;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background: radial-gradient(
+    ellipse 75% 85% at 50% 45%,
+    color-mix(in oklab, var(--finish) 72%, var(--base)),
+    color-mix(in oklab, var(--finish) 14%, var(--base)) 75%
+  );
+}
+
+.canvas {
+  position: fixed !important;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none !important;
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  height: 130svh;
+}
+
+.hero h1 {
+  position: absolute; /* no z-index above the canvas: the phone passes in front of the name */
+  z-index: -1;
+  top: 50svh;
+  left: 0;
+  right: 0;
+  translate: 0 -54%;
+  display: flex;
+  justify-content: space-between; /* leaves a gap in the middle for the phone */
+  padding-inline: var(--gutter);
+  white-space: nowrap;
+  font-size: 12.4vw;
+  font-weight: 650;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.hero-foot {
+  position: absolute;
+  z-index: 1;
+  top: 100svh;
+  left: var(--gutter);
+  right: var(--gutter);
+  translate: 0 calc(-100% - 36px);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  font-size: clamp(1.05rem, 1.5vw, 1.4rem);
+}
+
+.price {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Features ---------- */
+
+.feature {
+  position: relative;
+  z-index: 1;
+  height: 170svh;
+  padding-inline: var(--gutter);
+}
+
+.copy {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  max-width: 27rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+
+.feature:nth-child(even) .copy {
+  margin-left: auto;
+}
+
+.copy h2 {
+  font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  margin-top: 12px;
+}
+
+.stat strong {
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+/* ---------- Color picker ---------- */
+
+.swatches {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin-left: -10px;
+}
+
+.swatch,
+.retry {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  border-radius: 999px;
+}
+
+.swatch {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 20px 8px 10px;
+  font-size: 1.15rem;
+  background: none;
+  transition: background 0.2s;
+}
+
+.swatch:hover {
+  background: rgb(255 255 255 / 0.08);
+}
+
+.swatch[aria-pressed="true"] {
+  background: rgb(255 255 255 / 0.16);
+}
+
+.swatch i {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.45);
+}
+
+.fine {
+  font-size: 0.875rem;
+  opacity: 0.75;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* ---------- Loading / error ---------- */
+
+.notice {
+  min-height: 100svh;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 16px;
+  padding: var(--gutter);
+  text-align: center;
+}
+
+.retry {
+  padding: 10px 24px;
+  color: var(--base);
+  background: var(--ink);
+  text-decoration: none;
+}
+
+/* ---------- Portrait screens: phone on top, text at the bottom ---------- */
+
+@media (max-aspect-ratio: 1/1) {
+  .hero h1 {
+    top: 13svh;
+    justify-content: center;
+    gap: 0.25em;
+    font-size: 14vw;
+  }
+
+  .copy,
+  .feature:nth-child(even) .copy {
+    max-width: 34rem;
+    margin-inline: auto;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-bottom: 32px;
+  }
+
+  /* Darken the bottom so the text stays readable on top of the phone */
+  .copy::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 45% calc(var(--gutter) * -1) 0;
+    background: linear-gradient(transparent, rgb(11 10 12 / 0.88) 45%);
+  }
+
+  .stat {
+    margin-top: 0;
+  }
+
+  .stat strong {
+    font-size: 2.6rem;
+  }
+
+  .swatches {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .swatch {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page {
+    transition: none;
+  }
+}
